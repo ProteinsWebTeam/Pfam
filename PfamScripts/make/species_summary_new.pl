@@ -113,7 +113,7 @@ sub get_seq_info {
     $dir = shift @_;
 
     my $n=0;
-    open (ALIGN, "$dir/ALIGN") || die "Cannot find the $dir/ALIGN file, are in you in the correct directory ?\n";
+    open (ALIGN, "$dir/ALIGN") || die "Cannot find the $dir/ALIGN file, do you need to run 'pfmake-align'?\n";
 
     my %ids;
     while (<ALIGN>){
