@@ -372,6 +372,11 @@ sub make_rp_seed {
 
     my ($pfamA_acc, $failures) = @_;
 
+    #make align
+    chdir($pfamA_acc) or die "Couldn't chdir into $pfamA_acc, $!";
+    system("pfmake.pl -align");
+    chdir("..") or die "Couldn't chdir back out of $pfamA_acc, $!";
+
     unless(-s "$pfamA_acc/ALIGN") {
         warn "$pfamA_acc: no ALIGN file (or it is empty), skipping\n";
         log_failure($failures, $pfamA_acc, "no ALIGN file");
