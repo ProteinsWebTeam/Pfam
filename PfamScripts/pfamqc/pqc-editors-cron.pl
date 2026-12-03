@@ -107,8 +107,9 @@ while ( my $pfam = $killed_families_rs->next ) {
 # if there were no families, we're done
 exit unless @untrusted || @modified_full || @killed;
 
+my $display_date = $yesterday->strftime('%Y-%m-%d');
 
-print "\nSummary of family changes between $yesterday and $today\n";
+print "\nSummary of family changes for $display_date\n";
 print "Created: " . scalar @untrusted . "\n";
 print "Updated: " . scalar @modified_full . "\n";
 print "Deleted: " . scalar @killed . "\n";
