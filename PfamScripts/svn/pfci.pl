@@ -399,6 +399,7 @@ unless ($ignore) {
       my $reply = <STDIN>;
       chomp $reply;
       if ( $reply ne "y" ) {
+        print("Reply was '$reply'. Will quit\n");
         exit(1);
       }
     }
@@ -406,6 +407,7 @@ unless ($ignore) {
     #pqc-check $family
 
     unless ( Bio::Pfam::PfamQC::noFragsInSeed( $family, $upFamObj ) ) {
+      print("Fragments found. Will quit\n");
       exit(1);
     }
 
