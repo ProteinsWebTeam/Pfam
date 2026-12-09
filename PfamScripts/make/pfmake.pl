@@ -70,11 +70,15 @@ sub main {
 #-----------------------------------------------------------------------------------------
 #Read in the PFAMOUT put file and convert evalue to bits (if defined)
 
+  #If there is an ALIGN, move it sideways
+  if (-s "ALIGN"){
+    rename( "ALIGN", "ALIGN.old" );
+  }
   #Need make sure that we have a PFAMOUT file
   unless(-s "PFAMOUT"){
     die "There is no PFAMOUT file:[$!]\n"; 
   }
-  
+
   #Now read in the PFAMOUT file
   my $HMMResultsIO = Bio::Pfam::HMM::HMMResultsIO->new;
   my $HMMResults = $HMMResultsIO->parsePFAMOUT( "PFAMOUT" );
